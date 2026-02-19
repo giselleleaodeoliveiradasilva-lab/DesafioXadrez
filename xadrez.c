@@ -1,53 +1,81 @@
 
-#include <stdio.h>
+ #include <stdio.h>
 
-// Desafio jogo xadrez
-int main()
-{
-    // Variável de controle para o movimento do Bispo
-    int bispo = 1;
-    // Variável para contar as casas da Rainha
-    int rainha = 1;
+/**
+ * RECURSIVIDADE: A função chama a si mesma até que o número de casas seja zero.
+ * Isso substitui o uso de laços simples como for e while.
+ */
 
-    for (int i = 0; i <= 5; i++)
-    {
-
-        printf("A torre movimentou se para direita\n");
+// Função recursiva para movimentar a Torre (5 casas para a Direita)
+void moverTorre(int casas) {
+    if (casas > 0) {
+        printf("Direita\n");
+        moverTorre(casas - 1); // Chamada recursiva
     }
-    printf("Movimento do Bispo:\n");
+}
 
-    // O laço while executa ENQUANTO a condição for verdadeira
-    // Movimentando 5 casas na diagonal para cima e à direita
-
-    while (bispo <= 5)
-    {
-        printf("Cima, Direta\n"); // Imprime a combinação da diagonal
-
-        bispo++; // Incrementa para evitar um loop infinito
+// Função recursiva para movimentar a Rainha (8 casas para a Esquerda)
+void moverRainha(int casas) {
+    if (casas > 0) {
+        printf("Esquerda\n");
+        moverRainha(casas - 1); // Chamada recursiva
     }
+}
 
-    // O do-while executa o bloco PRIMEIRO e testa DEPOIS
-    printf("Movimento da Rainha:\n");
+// Função recursiva para o Bispo (Diagonal: Cima e Direita)
+void moverBispoRecursivo(int casas) {
+    if (casas > 0) {
+        printf("Cima, Direita\n");
+        moverBispoRecursivo(casas - 1); // Chamada recursiva
+    }
+}
 
-    do
-    {
-        printf("Esquerda\n"); // Direção definida no desafio
+int main() {
+    // Definindo constantes de movimentação conforme requisitos
+    const int casasTorre = 5;
+    const int casasBispo = 5;
+    const int casasRainha = 8;
 
-        rainha++; // Incrementa a contagem para chegar até 8
+    printf("--- MOVIMENTAÇÃO NÍVEL MESTRE ---\n\n");
 
-    } while (rainha <= 8); // Condição para repetir 8 vezes
+    // 1. TORRE utilizando Recursividade
+    printf("Movimento da Torre (Recursivo):\n");
+    moverTorre(casasTorre);
+    printf("\n");
 
-    int movimentoCompleto = 1; // Flag para controlar o movimento em L
+    // 2. RAINHA utilizando Recursividade
+    printf("Movimento da Rainha (Recursivo):\n");
+    moverRainha(casasRainha);
+    printf("\n");
 
-    while (movimentoCompleto--)
-    {
-        printf("Movimento do Cavalo:\n");
-        for (int i = 0; i < 2; i++)
-        {
-            printf("Cima\n"); // imprime Cima duas vezes
+    // 3. BISPO utilizando Loops Aninhados (Vertical e Horizontal)
+    // Requisito: Loop externo para vertical e interno para horizontal
+    printf("Movimento do Bispo (Loops Aninhados):\n");
+    for (int i = 0; i < casasBispo; i++) { // Loop Vertical
+        for (int j = 0; j < 1; j++) {     // Loop Horizontal (executa uma vez por casa vertical)
+            printf("Cima, ");
         }
-        printf("Direita\n"); // imprime Direita uma vez
+        printf("Direita\n");
     }
+    printf("\n");
+
+    // 4. CAVALO utilizando Loops Complexos
+    // Requisito: Duas casas para cima e uma para a direita com variáveis/condições
+    printf("Movimento do Cavalo (Loops Complexos):\n");
+    
+    // Loop aninhado com múltiplas variáveis e uso de continue/break
+    for (int i = 1, j = 1; i <= 3; i++) { 
+        while (j <= 1) {
+            if (i < 3) {
+                printf("Cima\n");
+                break; // Sai do while para continuar o for vertical
+            } else {
+                printf("Direita\n");
+                j++; // Finaliza o movimento horizontal
+            }
+        }
+    }
+    printf("\n");
 
     return 0;
 }
