@@ -31,11 +31,23 @@ int main()
 
     do
     {
-        printf("Esquerda\n");// Direção definida no desafio
+        printf("Esquerda\n"); // Direção definida no desafio
 
-        rainha++;// Incrementa a contagem para chegar até 8
+        rainha++; // Incrementa a contagem para chegar até 8
 
-    } while (rainha <= 8);// Condição para repetir 8 vezes
+    } while (rainha <= 8); // Condição para repetir 8 vezes
+
+    int movimentoCompleto = 1; // Flag para controlar o movimento em L
+
+    while (movimentoCompleto--)
+    {
+        printf("Movimento do Cavalo:\n");
+        for (int i = 0; i < 2; i++)
+        {
+            printf("Cima\n"); // imprime Cima duas vezes
+        }
+        printf("Direita\n"); // imprime Direita uma vez
+    }
 
     return 0;
 }
